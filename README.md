@@ -39,16 +39,15 @@ labstock/
 ├── inventory.html      Inventory
 ├── requests.html       Purchase requests
 ├── about.html          About and settings
+├── style.css           All styles
+├── store.js            Data layer: items, requests, settings, status rules (localStorage)
+├── common.js           Shared helpers: navigation, formatting, toast, CSV export
+├── dashboard.js
+├── inventory.js
+├── requests.js
+├── about.js
 ├── favicon.svg
-├── css/
-│   └── style.css
-└── js/
-    ├── store.js        Data layer: items, requests, settings, status rules (localStorage)
-    ├── common.js       Shared helpers: navigation, formatting, toast, CSV export
-    ├── dashboard.js
-    ├── inventory.js
-    ├── requests.js
-    └── about.js
+└── README.md
 ```
 
 ## Run locally
