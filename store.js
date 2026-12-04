@@ -227,10 +227,10 @@ const Store = {
       };
     };
     const requests = [
-      request(byName('Oleylamine'), 100, 1, 98000, 'Jihoon', 'For Co3O4 nanocube batch next week', 'Requested', 1),
-      request(byName('Ethanol'), 4, 1, 32000, 'Minwoo', 'Washing solvent running out', 'Approved', 3),
-      request(byName('Cerium'), 50, 1, 145000, 'Yeonsu', 'CeO2 nanocube synthesis', 'Ordered', 2),
-      request(byName('Hexane'), 4, 1, 29000, 'Jaeyeon', '', 'Received', 6),
+      request(byName('Oleylamine'), 100, 1, 98000, 'Student A', 'Needed for next week\'s synthesis', 'Requested', 1),
+      request(byName('Ethanol'), 4, 1, 32000, 'Student B', 'Washing solvent running out', 'Approved', 3),
+      request(byName('Cerium'), 50, 1, 145000, 'Student C', 'New batch for oxide synthesis', 'Ordered', 2),
+      request(byName('Hexane'), 4, 1, 29000, 'Student D', '', 'Received', 6),
     ];
     this.saveItems(items);
     this.saveRequests(requests);
