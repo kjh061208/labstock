@@ -3,7 +3,7 @@
 Reagent inventory and purchase requests for a small research lab, in one static web page set.
 Built for Assignment 3 of *Introduction to AI Programming* (KENTECH, Fall 2026).
 
-**Live site:** https://YOUR-PROJECT.vercel.app  <!-- replace after deploying -->
+**Live site:** https://labstock-azure.vercel.app
 
 ## Overview
 
@@ -55,7 +55,7 @@ labstock/
 No installation is needed. Any static file server works:
 
 ```bash
-git clone https://github.com/YOUR-ID/labstock.git
+git clone https://github.com/kjh061208/labstock.git
 cd labstock
 python3 -m http.server 8000
 # open http://localhost:8000
