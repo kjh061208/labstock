@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabStock | Inventory</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="inventory">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">LS</span>LabStock</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-page="dashboard">Dashboard</a></li>
+        <li><a href="inventory.html" data-page="inventory">Inventory</a></li>
+        <li><a href="requests.html" data-page="requests">Purchases</a></li>
+        <li><a href="about.html" data-page="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow" data-lab-name>My Lab</p>
+        <h1>Inventory</h1>
+        <p class="lead">Find a reagent, record what you used, or request more.</p>
+      </div>
+      <button class="btn btn-primary" id="add-item">+ Add reagent</button>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filters">
+      <div class="field grow">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Name or CAS no., e.g. cobalt or 64-17-5" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="filter-location">Location</label>
+        <select id="filter-location"><option value="">All locations</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-status">Status</label>
+        <select id="filter-status">
+          <option value="">All</option>
+          <option value="low">Low stock</option>
+          <option value="date">Expiring or expired</option>
+          <option value="expired">Expired only</option>
+          <option value="ok">OK</option>
+        </select>
+      </div>
+      <button class="btn" id="export-items" type="button">Export CSV</button>
+    </section>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+
+    <div class="table-wrap">
+      <table class="inventory-table">
+        <thead>
+          <tr>
+            <th scope="col">Reagent</th>
+            <th scope="col">Location</th>
+            <th scope="col" class="num">Quantity</th>
+            <th scope="col">Expiry</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="item-rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Add / edit reagent -->
+  <dialog id="item-dialog" aria-labelledby="item-dialog-title">
+    <form method="dialog" id="item-form" class="dialog-form">
+      <h2 id="item-dialog-title">Add reagent</h2>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <div class="field span-2"><label for="f-name">Name *</label><input id="f-name" name="name" required></div>
+        <div class="field"><label for="f-cas">CAS no.</label><input id="f-cas" name="cas" placeholder="e.g. 64-17-5" pattern="\d{2,7}-\d{2}-\d"></div>
+        <div class="field"><label for="f-location">Location *</label><input id="f-location" name="location" list="location-options" required></div>
+        <div class="field"><label for="f-quantity">Quantity *</label><input id="f-quantity" name="quantity" type="number" min="0" step="any" required></div>
+        <div class="field"><label for="f-unit">Unit</label>
+          <select id="f-unit" name="unit"><option>g</option><option>kg</option><option>mg</option><option>mL</option><option>L</option><option>ea</option></select>
+        </div>
+        <div class="field"><label for="f-min">Minimum stock *</label><input id="f-min" name="minQuantity" type="number" min="0" step="any" required></div>
+        <div class="field"><label for="f-expiry">Expiry date</label><input id="f-expiry" name="expiry" type="date"></div>
+        <div class="field"><label for="f-vendor">Vendor</label><input id="f-vendor" name="vendor"></div>
+        <div class="field"><label for="f-catalog">Catalogue no.</label><input id="f-catalog" name="catalogNo"></div>
+      </div>
+      <datalist id="location-options"></datalist>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Record usage -->
+  <dialog id="use-dialog" aria-labelledby="use-dialog-title">
+    <form method="dialog" id="use-form" class="dialog-form narrow">
+      <h2 id="use-dialog-title">Record use</h2>
+      <p class="muted" id="use-info"></p>
+      <input type="hidden" name="id">
+      <div class="field"><label for="u-amount">Amount used *</label>
+        <div class="input-unit"><input id="u-amount" name="amount" type="number" min="0" step="any" required><span id="u-unit">g</span></div>
+      </div>
+      <div class="field"><label for="u-by">Your name</label><input id="u-by" name="by"></div>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" value="save">Record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">LabStock &middot; Data is stored only in this browser.</div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabStock | Purchases</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="requests">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">LS</span>LabStock</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-page="dashboard">Dashboard</a></li>
+        <li><a href="inventory.html" data-page="inventory">Inventory</a></li>
+        <li><a href="requests.html" data-page="requests">Purchases</a></li>
+        <li><a href="about.html" data-page="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow" data-lab-name>My Lab</p>
+        <h1>Purchase requests</h1>
+        <p class="lead">Requested &rarr; Approved &rarr; Ordered &rarr; Received. Receiving adds the stock to the inventory.</p>
+      </div>
+      <button class="btn btn-primary" id="new-request">+ New request</button>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Filter by status" id="status-tabs"></div>
+
+    <div class="summary-bar">
+      <span id="tab-summary"></span>
+      <button class="btn btn-sm" id="export-requests" type="button">Export CSV</button>
+    </div>
+
+    <ul class="request-list" id="request-list"></ul>
+  </main>
+
+  <dialog id="request-dialog" aria-labelledby="request-dialog-title">
+    <form method="dialog" id="request-form" class="dialog-form">
+      <h2 id="request-dialog-title">New purchase request</h2>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="r-item">Inventory item</label>
+          <select id="r-item" name="itemId"><option value="">New reagent (not in inventory)</option></select>
+        </div>
+        <div class="field span-2"><label for="r-name">Reagent name *</label><input id="r-name" name="name" required></div>
+        <div class="field"><label for="r-cas">CAS no.</label><input id="r-cas" name="cas"></div>
+        <div class="field"><label for="r-vendor">Vendor *</label><input id="r-vendor" name="vendor" required></div>
+        <div class="field"><label for="r-catalog">Catalogue no. *</label><input id="r-catalog" name="catalogNo" required></div>
+        <div class="field"><label for="r-unit">Unit</label>
+          <select id="r-unit" name="unit"><option>g</option><option>kg</option><option>mg</option><option>mL</option><option>L</option><option>ea</option></select>
+        </div>
+        <div class="field"><label for="r-packsize">Pack size *</label><input id="r-packsize" name="packSize" type="number" min="0" step="any" required></div>
+        <div class="field"><label for="r-packs">Number of packs *</label><input id="r-packs" name="packs" type="number" min="1" step="1" value="1" required></div>
+        <div class="field"><label for="r-price">Price per pack (KRW)</label><input id="r-price" name="pricePerPack" type="number" min="0" step="100"></div>
+        <div class="field"><label for="r-requester">Requested by *</label><input id="r-requester" name="requester" required></div>
+        <div class="field span-2"><label for="r-note">Note</label><textarea id="r-note" name="note" rows="2" placeholder="What is it for? How urgent?"></textarea></div>
+      </div>
+      <p class="form-total">Total: <strong id="r-total">&#8361;0</strong></p>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" value="save">Submit request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">LabStock &middot; Data is stored only in this browser.</div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/requests.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabStock | Dashboard</title>
+  <meta name="description" content="LabStock: reagent inventory and purchase requests for a research lab.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">LS</span>LabStock</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-page="dashboard">Dashboard</a></li>
+        <li><a href="inventory.html" data-page="inventory">Inventory</a></li>
+        <li><a href="requests.html" data-page="requests">Purchases</a></li>
+        <li><a href="about.html" data-page="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow" data-lab-name>My Lab</p>
+        <h1>Dashboard</h1>
+        <p class="lead">What needs attention in the lab today.</p>
+      </div>
+      <form class="quick-search" action="inventory.html" method="get" role="search">
+        <label for="q" class="sr-only">Search reagents</label>
+        <input id="q" name="q" type="search" placeholder="Search reagent or CAS no." autocomplete="off">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="stats" aria-label="Summary">
+      <a class="stat" href="inventory.html?status=low">
+        <span class="stat-label">Low stock</span>
+        <span class="stat-value" id="stat-low">0</span>
+        <span class="stat-note">at or below minimum</span>
+      </a>
+      <a class="stat" href="inventory.html?status=date">
+        <span class="stat-label">Expiring / expired</span>
+        <span class="stat-value" id="stat-expiring">0</span>
+        <span class="stat-note">within 30 days or past</span>
+      </a>
+      <a class="stat" href="requests.html">
+        <span class="stat-label">Open requests</span>
+        <span class="stat-value" id="stat-open">0</span>
+        <span class="stat-note">not yet received</span>
+      </a>
+      <a class="stat" href="about.html#settings">
+        <span class="stat-label">Spent this month</span>
+        <span class="stat-value" id="stat-spent">&#8361;0</span>
+        <span class="meter" aria-hidden="true"><span class="meter-fill" id="budget-fill"></span></span>
+        <span class="stat-note" id="stat-budget">of budget</span>
+      </a>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Needs attention</h2>
+          <a href="inventory.html">All items</a>
+        </div>
+        <ul class="list" id="attention-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Recent requests</h2>
+          <a href="requests.html">All requests</a>
+        </div>
+        <ul class="list" id="recent-requests"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">LabStock &middot; Data is stored only in this browser.</div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

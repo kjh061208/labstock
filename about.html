@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabStock | About</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">LS</span>LabStock</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-page="dashboard">Dashboard</a></li>
+        <li><a href="inventory.html" data-page="inventory">Inventory</a></li>
+        <li><a href="requests.html" data-page="requests">Purchases</a></li>
+        <li><a href="about.html" data-page="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container narrow-page">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>Reagents and orders, in one place</h1>
+        <p class="lead">LabStock helps a small research lab know what is on the shelf, what is running out, and what has been ordered.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How it works</h2>
+      <ol class="how-steps">
+        <li><strong>Keep the inventory.</strong> Add each reagent with its location, a minimum stock level and an expiry date.</li>
+        <li><strong>Check before you start.</strong> Search by name or CAS no. Low stock, expiring and expired items are flagged automatically.</li>
+        <li><strong>Record and request.</strong> Press <em>Use</em> after an experiment. Press <em>Request</em> when stock runs low; the form is filled in for you.</li>
+        <li><strong>Order and receive.</strong> The person in charge moves each request from Requested to Received. Receiving adds the amount to the inventory.</li>
+      </ol>
+    </section>
+
+    <section class="panel" id="settings">
+      <h2>Settings</h2>
+      <form id="settings-form" class="form-grid">
+        <div class="field"><label for="s-lab">Lab name</label><input id="s-lab" name="labName"></div>
+        <div class="field"><label for="s-user">Your name (used in forms)</label><input id="s-user" name="userName"></div>
+        <div class="field"><label for="s-budget">Monthly budget (KRW)</label><input id="s-budget" name="budget" type="number" min="0" step="10000"></div>
+        <div class="field align-end"><button class="btn btn-primary" type="submit">Save settings</button></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Your data</h2>
+      <p>Everything is saved in this browser's <code>localStorage</code>. Nothing is sent to a server, so other lab members do not see your data, and clearing browser data deletes it. Export a CSV to keep a copy or share it.</p>
+      <div class="button-row">
+        <button class="btn" id="export-inventory">Export inventory CSV</button>
+        <button class="btn" id="export-all-requests">Export requests CSV</button>
+        <button class="btn" id="load-sample">Load sample data</button>
+        <button class="btn danger" id="reset-data">Delete all data</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>About this project</h2>
+      <p>Built for Assignment 3 of <em>Introduction to AI Programming</em> (KENTECH, Fall 2026) with HTML, CSS and JavaScript, and deployed on Vercel. Status rules: <strong>Low stock</strong> when quantity &le; minimum; <strong>Expiring</strong> within 30 days of the expiry date; <strong>Expired</strong> after it.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">LabStock &middot; Data is stored only in this browser.</div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>
